@@ -65,3 +65,22 @@ li {
     border-radius: 6px;
     color: #333;
 }
+li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+li span {
+    flex: 1;
+}
+
+li button {
+    padding: 8px 10px;
+}
+
+li button:last-child {
+    background: #dc2626;
+}

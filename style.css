@@ -93,3 +93,9 @@ li button:last-child {
 li button:last-child:hover {
     background: #b91c1c;
 }
+#taskCount {
+    margin-bottom: 15px;
+    font-size: 14px;
+    color: #555;
+    text-align: center;
+}

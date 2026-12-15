@@ -89,3 +89,9 @@ addTaskBtn.addEventListener("click", addTask);
 
 // 6. Display saved tasks when page loads
 displayTasks();
+
+taskInput.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        addTask();
+    }
+});

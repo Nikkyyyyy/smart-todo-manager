@@ -3,8 +3,15 @@ const taskInput = document.getElementById("taskInput");
 const addTaskBtn = document.getElementById("addTaskBtn");
 const taskList = document.getElementById("taskList");
 
-let tasks = [];
+// 1. Load saved tasks from localStorage
+let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
 
+// 2. Save tasks to localStorage
+function saveTasks() {
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+}
+
+// 3. Add a new task
 function addTask() {
     const taskName = taskInput.value.trim();
 
@@ -18,10 +25,13 @@ function addTask() {
         completed: false
     });
 
+    saveTasks();
     displayTasks();
+
     taskInput.value = "";
 }
 
+// 4. Display all tasks
 function displayTasks() {
     taskList.innerHTML = "";
 
@@ -35,19 +45,25 @@ function displayTasks() {
             taskText.style.textDecoration = "line-through";
         }
 
+        // Complete / Undo button
         const completeBtn = document.createElement("button");
         completeBtn.textContent = task.completed ? "Undo" : "Complete";
 
         completeBtn.addEventListener("click", function() {
             tasks[index].completed = !tasks[index].completed;
+
+            saveTasks();
             displayTasks();
         });
 
+        // Delete button
         const deleteBtn = document.createElement("button");
         deleteBtn.textContent = "Delete";
 
         deleteBtn.addEventListener("click", function() {
             tasks.splice(index, 1);
+
+            saveTasks();
             displayTasks();
         });
 
@@ -59,4 +75,8 @@ function displayTasks() {
     });
 }
 
+// 5. Add button event
 addTaskBtn.addEventListener("click", addTask);
+
+// 6. Display saved tasks when page loads
+displayTasks();

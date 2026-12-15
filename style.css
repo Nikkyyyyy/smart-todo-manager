@@ -29,7 +29,8 @@ h1 {
     color: #222;
 }
 
-.input-area {
+/* Task input section */
+.task-input {
     display: flex;
     gap: 10px;
     margin-bottom: 20px;
@@ -42,6 +43,10 @@ input {
     border: 1px solid #ccc;
     border-radius: 6px;
     outline: none;
+}
+
+input:focus {
+    border-color: #2563eb;
 }
 
 button {
@@ -57,15 +62,14 @@ button:hover {
     background: #1d4ed8;
 }
 
+/* Task list */
 li {
     list-style: none;
     background: #f3f4f6;
     padding: 12px;
     margin-bottom: 10px;
     border-radius: 6px;
-    color: #333;
-}
-li {
+
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -75,6 +79,7 @@ li {
 
 li span {
     flex: 1;
+    overflow-wrap: anywhere;
 }
 
 li button {
@@ -83,4 +88,8 @@ li button {
 
 li button:last-child {
     background: #dc2626;
+}
+
+li button:last-child:hover {
+    background: #b91c1c;
 }

@@ -2,6 +2,7 @@
 const taskInput = document.getElementById("taskInput");
 const addTaskBtn = document.getElementById("addTaskBtn");
 const taskList = document.getElementById("taskList");
+const taskCount = document.getElementById("taskCount");
 
 // 1. Load saved tasks from localStorage
 let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
@@ -34,6 +35,14 @@ function addTask() {
 // 4. Display all tasks
 function displayTasks() {
     taskList.innerHTML = "";
+    const totalTasks = tasks.length;
+
+const completedTasks = tasks.filter(function(task) {
+    return task.completed;
+}).length;
+
+taskCount.textContent =
+    `Total Tasks: ${totalTasks} | Completed: ${completedTasks}`;
 
     tasks.forEach(function(task, index) {
         const li = document.createElement("li");

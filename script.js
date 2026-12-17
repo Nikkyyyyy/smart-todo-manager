@@ -4,15 +4,14 @@ const addTaskBtn = document.getElementById("addTaskBtn");
 const taskList = document.getElementById("taskList");
 const taskCount = document.getElementById("taskCount");
 
-// 1. Load saved tasks from localStorage
 let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
 
-// 2. Save tasks to localStorage
+// Save tasks
 function saveTasks() {
     localStorage.setItem("tasks", JSON.stringify(tasks));
 }
 
-// 3. Add a new task
+// Add task
 function addTask() {
     const taskName = taskInput.value.trim();
 
@@ -30,33 +29,67 @@ function addTask() {
     displayTasks();
 
     taskInput.value = "";
+    taskInput.focus();
 }
 
-// 4. Display all tasks
+// Display tasks
 function displayTasks() {
     taskList.innerHTML = "";
+
     const totalTasks = tasks.length;
 
-const completedTasks = tasks.filter(function(task) {
-    return task.completed;
-}).length;
+    const completedTasks = tasks.filter(function(task) {
+        return task.completed;
+    }).length;
 
-taskCount.textContent =
-    `Total Tasks: ${totalTasks} | Completed: ${completedTasks}`;
+    taskCount.textContent =
+        `Total Tasks: ${totalTasks} | Completed: ${completedTasks}`;
+
+    // Empty task message
+    if (tasks.length === 0) {
+        const emptyMessage = document.createElement("li");
+        emptyMessage.textContent = "No tasks yet. Add your first task!";
+        emptyMessage.classList.add("empty-message");
+        taskList.appendChild(emptyMessage);
+        return;
+    }
 
     tasks.forEach(function(task, index) {
         const li = document.createElement("li");
 
+        // Task text
         const taskText = document.createElement("span");
         taskText.textContent = task.name;
 
         if (task.completed) {
-            taskText.style.textDecoration = "line-through";
+            taskText.classList.add("completed");
         }
 
-        // Complete / Undo button
+        // Edit button
+        const editBtn = document.createElement("button");
+        editBtn.textContent = "Edit";
+        editBtn.classList.add("edit-btn");
+
+        editBtn.addEventListener("click", function() {
+            const updatedTask = prompt("Edit your task:", task.name);
+
+            if (updatedTask === null) return;
+
+            if (updatedTask.trim() === "") {
+                alert("Task cannot be empty");
+                return;
+            }
+
+            tasks[index].name = updatedTask.trim();
+
+            saveTasks();
+            displayTasks();
+        });
+
+        // Complete button
         const completeBtn = document.createElement("button");
         completeBtn.textContent = task.completed ? "Undo" : "Complete";
+        completeBtn.classList.add("complete-btn");
 
         completeBtn.addEventListener("click", function() {
             tasks[index].completed = !tasks[index].completed;
@@ -68,6 +101,7 @@ taskCount.textContent =
         // Delete button
         const deleteBtn = document.createElement("button");
         deleteBtn.textContent = "Delete";
+        deleteBtn.classList.add("delete-btn");
 
         deleteBtn.addEventListener("click", function() {
             tasks.splice(index, 1);
@@ -77,6 +111,7 @@ taskCount.textContent =
         });
 
         li.appendChild(taskText);
+        li.appendChild(editBtn);
         li.appendChild(completeBtn);
         li.appendChild(deleteBtn);
 
@@ -84,14 +119,15 @@ taskCount.textContent =
     });
 }
 
-// 5. Add button event
+// Add button event
 addTaskBtn.addEventListener("click", addTask);
 
-// 6. Display saved tasks when page loads
-displayTasks();
-
+// Enter key event
 taskInput.addEventListener("keydown", function(event) {
     if (event.key === "Enter") {
         addTask();
     }
 });
+
+// Load saved tasks
+displayTasks();
